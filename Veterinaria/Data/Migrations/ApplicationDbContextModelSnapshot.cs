@@ -251,6 +251,32 @@ namespace Veterinaria.Data.Migrations
                     b.HasIndex("DuenoId");
 
                     b.ToTable("Mascotas");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DuenoId = 1,
+                            Especie = "Gato",
+                            FechaNacimiento = new DateTime(2020, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Nombre = "Bruce Wayne"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DuenoId = 2,
+                            Especie = "Perro",
+                            FechaNacimiento = new DateTime(2020, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Nombre = "Sansa"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DuenoId = 1,
+                            Especie = "Gato",
+                            FechaNacimiento = new DateTime(2025, 6, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Nombre = "Antonia"
+                        });
                 });
 
             modelBuilder.Entity("Veterinaria.Models.Persona", b =>
@@ -318,6 +344,24 @@ namespace Veterinaria.Data.Migrations
                     b.HasIndex("VeterinarioId");
 
                     b.ToTable("Turnos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FechaHora = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            MascotaId = 1,
+                            Motivo = "Consulta",
+                            VeterinarioId = 3
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FechaHora = new DateTime(2026, 6, 21, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            MascotaId = 2,
+                            Motivo = "Vacunación",
+                            VeterinarioId = 4
+                        });
                 });
 
             modelBuilder.Entity("Veterinaria.Models.Dueno", b =>
@@ -325,6 +369,23 @@ namespace Veterinaria.Data.Migrations
                     b.HasBaseType("Veterinaria.Models.Persona");
 
                     b.HasDiscriminator().HasValue("Dueno");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Apellido = "Gómez",
+                            Dni = "30111222",
+                            Nombre = "Laura",
+                            Telefono = "1155550001"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Apellido = "Pérez",
+                            Dni = "28333444",
+                            Nombre = "Martín"
+                        });
                 });
 
             modelBuilder.Entity("Veterinaria.Models.Veterinario", b =>
@@ -339,6 +400,26 @@ namespace Veterinaria.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasDiscriminator().HasValue("Veterinario");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 3,
+                            Apellido = "Crippa",
+                            Dni = "40333555",
+                            Nombre = "Santiago",
+                            Especialidad = "Gatos",
+                            Matricula = "MK90013"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Apellido = "Coré",
+                            Dni = "38999000",
+                            Nombre = "Camila",
+                            Especialidad = "Perros",
+                            Matricula = "MK13242"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
