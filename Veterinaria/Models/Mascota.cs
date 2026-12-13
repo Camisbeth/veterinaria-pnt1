@@ -11,7 +11,10 @@ namespace Veterinaria.Models
         [Required(ErrorMessage = "La especie es obligatoria.")]
         [MinLength(2, ErrorMessage = "La especie debe contener más de un caracter.")]
         public string Especie { get; set; }
+        [Display(Name = "Fecha de nacimiento")]
+        [DataType(DataType.Date)]
         public DateTime FechaNacimiento { get; set; }
+        [Display(Name = "Dueño")]
         public int DuenoId { get; set; }
         public Dueno? Dueno { get; set; }
         public List<Turno> Turnos { get; set; } = new();
