@@ -5,8 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 using Veterinaria.Data;
 using Veterinaria.Models;
+using Veterinaria.ViewModels;
 
 namespace Veterinaria.Controllers
 {
@@ -45,8 +47,30 @@ namespace Veterinaria.Controllers
             return View(mascota);
         }
 
-        // GET: Mascotas/Create
-        public IActionResult Create()
+        // ACCION DEL VIEWMODEL
+        public async Task<IActionResult> Ficha(int id)
+        {
+            var mascota = await _context.Mascotas.Include(m => m.Dueno).Include(m => m.Turnos).ThenInclude(t => t.Veterinario).FirstOrDefaultAsync(m => m.Id == id);
+
+            if (mascota == null)
+            {
+                return NotFound();
+            }
+
+            var fichaViewModel = new FichaMascotaViewModel
+            {
+                NombreDueno = mascota.Dueno?.NombreCompleto ?? "",
+                NombreMascota = mascota.Nombre,
+                Especie = mascota.Especie,
+                Turnos = mascota.Turnos,
+                TelefonoDueno = mascota.Dueno?.Telefono,
+
+            };
+            return View(fichaViewModel);
+        }
+
+            // GET: Mascotas/Create
+            public IActionResult Create()
         {
             ViewData["DuenoId"] = new SelectList(_context.Duenos, "Id", "NombreCompleto");
             return View();

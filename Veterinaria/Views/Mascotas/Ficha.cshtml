@@ -1,0 +1,23 @@
+﻿@model Veterinaria.ViewModels.FichaMascotaViewModel
+
+<h1>@Model.NombreMascota</h1>
+
+<p>Especie: @Model.Especie</p>
+<p>Nombre dueño: @Model.NombreDueno</p>
+<p>Telefono dueño: @Model.TelefonoDueno</p>
+
+<table class="table">
+    <tr>
+        <th>Fecha</th>
+        <th>Motivo</th>
+        <th>Veterinario</th>
+    </tr>
+    @foreach (var t in Model.Turnos)
+    {
+        <tr>
+            <td>@t.FechaHora</td>
+            <td>@t.Motivo</td>
+            <td>@t.Veterinario.NombreCompleto</td>
+        </tr>
+    }
+</table>

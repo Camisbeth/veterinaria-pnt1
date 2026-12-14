@@ -16,6 +16,8 @@ namespace Veterinaria.Models
         public DateTime FechaNacimiento { get; set; }
         [Display(Name = "Dueño")]
         public int DuenoId { get; set; }
+        [Display(Name = "Dueño")]
+
         public Dueno? Dueno { get; set; }
         public List<Turno> Turnos { get; set; } = new();
     }
